@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mặt phẳng nghiêng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* VOICE everyday learning, academic and calm: a well-set physics textbook page
+   IDEA the textbook force diagram that you can take apart step by step
+   PICTURE one large ramp with block; gravity splits into two parts, N and friction answer them
+   COLOUR white paper, ink, deep indigo field; forces keep their textbook colours (P red, N blue, Fms green)
+   TYPE Source Serif 4 for headings and formulas, Be Vietnam Pro for text
+   LAYOUT laptop: diagram 60% left, controls and verdict right; phone: title, diagram, verdict, sliders */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10141c);--ink:light-dark(#18202e,#e8ecf2);--mute:light-dark(#5b6576,#9ba6b6);--line:light-dark(#dde2ea,#2a3343);--paper:light-dark(#f4f6fa,#171d28);--ind:light-dark(#23357e,#9db0ff);--indF:light-dark(#1f2f70,#141b33);--P:light-dark(#c8283a,#ff7383);--N:light-dark(#1c69c9,#71aeff);--f:light-dark(#0e7a45,#52cf8e);--net:light-dark(#18202e,#f2f4f8);--ramp:light-dark(#e7eaf1,#232b3a);--blk:light-dark(#f7d9a8,#6b5530);--ok:light-dark(#0e7a45,#52cf8e);--bad:light-dark(#b92537,#ff7d8c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.12;letter-spacing:-.015em;text-wrap:balance;margin:0 0 .45em}
+h2{font-size:clamp(27px,3.3vw,38px)}h3{font-size:20px}
+p{margin:0 0 .8em}
+.band{padding:clamp(30px,4.5vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.f{font-family:"Source Serif 4",Georgia,serif;font-style:italic;white-space:nowrap}
+.lead{font-size:18px;max-width:62ch;color:var(--mute)}
+button{font:inherit;color:inherit;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+button:hover{border-color:var(--ind)}
+:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
+.pri{background:var(--ind);border-color:var(--ind);color:light-dark(#fff,#0f1530);font-weight:600}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+body.L-en .vi,body.L-vi .en{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="L-vi">
+
+<style>
+.top{background:var(--indF);color:#fff}
+.top .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;justify-content:space-between}
+.top h1{font-size:clamp(32px,4.6vw,52px);margin:0 0 8px}
+.top p{color:#cdd6f6;margin:0;max-width:58ch;font-size:17px}
+.lang{display:inline-flex;border:1px solid rgba(255,255,255,.45);border-radius:10px;overflow:hidden}
+.lang button{border:0;border-radius:0;background:transparent;color:#fff;min-width:64px}
+.lang button[aria-pressed=true]{background:#fff;color:#1f2f70;font-weight:600}
+.nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:16px}
+.nav a{color:#fff;text-underline-offset:4px;font-size:15px}
+</style>
+<header class="band top" style="padding-block:clamp(26px,3.4vw,44px)">
+ <div class="wrap">
+  <div>
+   <h1><span class="vi">Vật trên mặt phẳng nghiêng</span><span class="en">An object on an inclined plane</span></h1>
+   <p><span class="vi">Vì sao vật trượt, vì sao vật đứng yên? Hiểu bằng cách tách từng lực ra mà xem.</span><span class="en">Why does it slide, and why does it stay put? Find out by taking the forces apart one by one.</span></p>
+   <nav class="nav"><a href="#lab"><span class="vi">Thí nghiệm</span><span class="en">Lab</span></a><a href="#ban-chat"><span class="vi">Ba ý cốt lõi</span><span class="en">Three key ideas</span></a><a href="#cong-thuc"><span class="vi">Công thức</span><span class="en">Formulas</span></a><a href="#cau-hoi"><span class="vi">Câu hỏi tư duy</span><span class="en">Concept questions</span></a><a href="#thuc-te"><span class="vi">Thực tế</span><span class="en">Real world</span></a></nav>
+  </div>
+  <div class="lang" role="group" aria-label="Language"><button id="lvi" aria-pressed="true">Tiếng Việt</button><button id="len" aria-pressed="false">English</button></div>
+ </div>
+</header>
+
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.steps button{min-height:40px;padding:6px 12px;font-size:14px}
+.steps button[aria-pressed=true]{background:var(--ind);border-color:var(--ind);color:light-dark(#fff,#0f1530);font-weight:600}
+.fig{position:relative;height:clamp(320px,40vw,460px);background:var(--paper)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{padding:14px 18px;border-top:1px solid var(--line);min-height:5.4em}
+.cap b{font-family:"Source Serif 4",Georgia,serif;font-size:18px;display:block;margin-bottom:2px}
+.side{display:grid;gap:18px}
+.verdict{padding:16px 18px;border-radius:14px;background:var(--paper)}
+.verdict .v{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(24px,2.6vw,30px);font-weight:600;line-height:1.15}
+.verdict .a{font-size:15px;color:var(--mute);margin-top:4px}
+.tug{display:grid;gap:10px;margin-top:14px}
+.tug div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px}
+.tug i{grid-column:1/-1;height:12px;border-radius:6px;display:block;transition:width .25s}
+.tug span:nth-child(2){font-variant-numeric:tabular-nums;white-space:nowrap}
+.sl{display:grid;gap:4px}
+.sl label{display:flex;justify-content:space-between;font-size:15px}
+.sl label b{font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;height:30px;accent-color:var(--ind)}
+.run{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.res{font-size:15px;color:var(--mute)}
+@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+<section class="band" id="lab">
+ <div class="wrap lab">
+  <div class="card" style="overflow:hidden">
+   <div class="steps" id="steps" role="group" aria-label="Steps"></div>
+   <div class="fig"><svg id="sc" role="img" aria-label="Force diagram"></svg></div>
+   <div class="cap" id="cap" aria-live="polite"></div>
+  </div>
+  <div class="side">
+   <div class="verdict"><div class="v" id="vd"></div><div class="a" id="va"></div>
+    <div class="tug" id="tug"></div></div>
+   <div class="sl"><label for="th"><span><span class="vi">Góc nghiêng</span><span class="en">Incline angle</span> <span class="f">θ</span></span><b id="oth"></b></label><input type="range" id="th" min="0" max="70" step="1"></div>
+   <div class="sl"><label for="mu"><span><span class="vi">Hệ số ma sát</span><span class="en">Friction coefficient</span> <span class="f">μ</span></span><b id="omu"></b></label><input type="range" id="mu" min="0" max="1" step="0.05"></div>
+   <div class="sl"><label for="m"><span><span class="vi">Khối lượng</span><span class="en">Mass</span> <span class="f">m</span></span><b id="om"></b></label><input type="range" id="m" min="1" max="10" step="1"></div>
+   <div class="run"><button class="pri" id="go"></button><button id="rs"><span class="vi">Đặt lại</span><span class="en">Reset</span></button></div>
+   <div class="res" id="res"></div>
+   <p class="res" style="margin:0"><span class="vi">Dốc dài 2 m, g = 9,8 m/s², vật thả nhẹ từ đỉnh. Để đơn giản, coi ma sát nghỉ cực đại bằng ma sát trượt.</span><span class="en">Ramp 2 m long, g = 9.8 m/s², block released from rest at the top. For simplicity, maximum static friction equals kinetic friction.</span></p>
+  </div>
+ </div>
+</section>
+
+<style>
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.idea{border-top:3px solid var(--ind);padding-top:16px;display:flex;flex-direction:column;gap:6px}
+.idea .eq{font-family:"Source Serif 4",Georgia,serif;font-size:21px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;overflow-x:auto}
+.idea button{align-self:start;margin-top:auto}
+.alt{background:var(--paper)}
+</style>
+<section class="band alt" id="ban-chat">
+ <div class="wrap">
+  <h2><span class="vi">Ba ý cốt lõi cần hiểu</span><span class="en">Three ideas to understand</span></h2>
+  <p class="lead" style="margin-bottom:24px"><span class="vi">Toàn bộ bài toán chỉ xoay quanh một câu hỏi: phần trọng lực kéo vật xuống dốc có thắng được ma sát hay không?</span><span class="en">The whole problem comes down to one question: can the part of gravity pulling down the slope beat friction?</span></p>
+  <div class="ideas">
+   <div class="idea"><h3><span class="vi">Khối lượng không quyết định</span><span class="en">Mass doesn't decide</span></h3>
+    <div class="eq">a = g(sin θ − μ cos θ)</div>
+    <p><span class="vi">Lực kéo xuống <span class="f">mg sin θ</span> và ma sát <span class="f">μmg cos θ</span> đều tỉ lệ với <span class="f">m</span>. Chia cho <span class="f">m</span> thì khối lượng biến mất: vật nặng và vật nhẹ trượt như nhau.</span><span class="en">The downhill pull <span class="f">mg sin θ</span> and friction <span class="f">μmg cos θ</span> are both proportional to <span class="f">m</span>. Divide by <span class="f">m</span> and mass cancels: heavy and light blocks slide the same way.</span></p>
+    <button data-go='{"th":30,"mu":0.2,"m":9}'><span class="vi">Thử với m = 9 kg</span><span class="en">Try m = 9 kg</span></button></div>
+   <div class="idea"><h3><span class="vi">Mặt dốc đỡ ít hơn mặt phẳng ngang</span><span class="en">A slope supports less than flat ground</span></h3>
+    <div class="eq">N = mg cos θ &lt; mg</div>
+    <p><span class="vi">Mặt dốc chỉ cần đẩy lại phần trọng lực ép vào nó. Dốc càng nghiêng, <span class="f">N</span> càng nhỏ, nên ma sát cũng nhỏ đi. Ở <span class="f">θ = 90°</span>, <span class="f">N = 0</span>: vật rơi tự do dọc tường.</span><span class="en">The slope only pushes back against the part of gravity pressing into it. The steeper the slope, the smaller <span class="f">N</span>, so friction shrinks too. At <span class="f">θ = 90°</span>, <span class="f">N = 0</span>: the block falls freely down a wall.</span></p>
+    <button data-go='{"th":65,"mu":0.3,"m":2}'><span class="vi">Thử với dốc 65°</span><span class="en">Try a 65° slope</span></button></div>
+   <div class="idea"><h3><span class="vi">Có một góc giới hạn</span><span class="en">There is a critical angle</span></h3>
+    <div class="eq">tan θ₀ = μ</div>
+    <p><span class="vi">Vật bắt đầu trượt khi <span class="f">mg sin θ &gt; μmg cos θ</span>, tức <span class="f">tan θ &gt; μ</span>. Muốn đo <span class="f">μ</span>, chỉ cần nghiêng dần tấm ván đến khi vật vừa trượt rồi đo góc.</span><span class="en">The block starts to slide when <span class="f">mg sin θ &gt; μmg cos θ</span>, i.e. <span class="f">tan θ &gt; μ</span>. To measure <span class="f">μ</span>, tilt a board slowly until the block just slips, then read the angle.</span></p>
+    <button data-go='{"th":16,"mu":0.3,"m":2}'><span class="vi">Thử θ = 16°, rồi tăng lên 17°</span><span class="en">Try θ = 16°, then raise it to 17°</span></button></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.ftab{width:100%;border-collapse:collapse}
+.ftab td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.ftab td:first-child{font-family:"Source Serif 4",Georgia,serif;font-size:19px;white-space:nowrap;width:42%}
+.ex{background:var(--paper);border-radius:16px;padding:20px 22px}
+.ex ol{margin:.4em 0 0;padding-left:1.25em}.ex li{margin:.35em 0}
+.ex .ans{font-weight:600;color:var(--ind)}
+@media(max-width:800px){.fgrid{grid-template-columns:minmax(0,1fr)}.ftab td:first-child{white-space:normal}}
+</style>
+<section class="band" id="cong-thuc">
+ <div class="wrap fgrid">
+  <div>
+   <h2><span class="vi">Công thức cần nhớ</span><span class="en">Formulas to remember</span></h2>
+   <table class="ftab">
+    <tr><td>P<sub>∥</sub> = mg sin θ</td><td><span class="vi">Phần trọng lực kéo vật xuống dốc</span><span class="en">Part of gravity pulling down the slope</span></td></tr>
+    <tr><td>P<sub>⊥</sub> = mg cos θ</td><td><span class="vi">Phần trọng lực ép vào mặt dốc</span><span class="en">Part of gravity pressing into the slope</span></td></tr>
+    <tr><td>N = mg cos θ</td><td><span class="vi">Phản lực, khi không có lực nào khác vuông góc mặt dốc</span><span class="en">Normal force, when no other force acts perpendicular to the slope</span></td></tr>
+    <tr><td>F<sub>ms</sub> ≤ μN</td><td><span class="vi">Đứng yên: ma sát chỉ bằng P<sub>∥</sub>. Đang trượt: F<sub>ms</sub> = μN</span><span class="en">At rest: friction just equals P<sub>∥</sub>. Sliding: F<sub>ms</sub> = μN</span></td></tr>
+    <tr><td>a = g(sin θ − μ cos θ)</td><td><span class="vi">Gia tốc khi vật trượt xuống</span><span class="en">Acceleration while sliding down</span></td></tr>
+    <tr><td>tan θ &gt; μ</td><td><span class="vi">Điều kiện để vật tự trượt</span><span class="en">Condition for the block to slide by itself</span></td></tr>
+    <tr><td>v = √(2gh)</td><td><span class="vi">Tốc độ ở chân dốc khi không ma sát, h là độ cao</span><span class="en">Speed at the bottom without friction, h is the height</span></td></tr>
+   </table>
+  </div>
+  <div class="ex" id="ex"></div>
+ </div>
+</section>
+
+<style>
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px}
+.score{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(34px,4.4vw,48px);font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-family:"Be Vietnam Pro",sans-serif;font-size:17px;font-weight:600;line-height:1.45;letter-spacing:0}
+.q .n{color:var(--ind);font-family:"Source Serif 4",Georgia,serif;font-size:15px}
+.op{display:grid;gap:8px}
+.op button{text-align:left;font-size:15.5px;line-height:1.4}
+.op button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.op button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.why{border-left:3px solid var(--ind);padding:2px 0 2px 14px;font-size:15.5px}
+.why .t{font-weight:600}
+.q .tst{align-self:start;font-size:14px;min-height:40px}
+</style>
+<section class="band alt" id="cau-hoi">
+ <div class="wrap">
+  <div class="qhead">
+   <div><h2><span class="vi">Câu hỏi tư duy</span><span class="en">Concept questions</span></h2>
+   <p class="lead" style="margin:0"><span class="vi">Không cần tính nhiều. Chọn đáp án, đọc giải thích, rồi kiểm chứng trên thí nghiệm.</span><span class="en">Little calculation needed. Pick an answer, read why, then check it in the lab.</span></p></div>
+   <div><div class="score" id="sc2">0/0</div><div class="res"><span class="vi">đúng / đã trả lời</span><span class="en">correct / answered</span></div></div>
+  </div>
+  <div class="qs" id="qs"></div>
+  <div style="margin-top:18px"><button id="qr"><span class="vi">Làm lại từ đầu</span><span class="en">Start over</span></button></div>
+ </div>
+</section>
+
+<style>
+.rw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px}
+.rw svg{width:100%;height:120px;display:block;margin-bottom:10px}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<section class="band" id="thuc-te">
+ <div class="wrap">
+  <h2><span class="vi">Mặt phẳng nghiêng quanh ta</span><span class="en">Inclined planes around us</span></h2>
+  <div class="rw">
+   <div><svg viewBox="0 0 260 120" aria-hidden="true"><path d="M10 110 L250 110 L250 30 Z" fill="var(--ramp)" stroke="var(--mute)"/><circle cx="150" cy="58" r="13" fill="none" stroke="var(--ind)" stroke-width="3"/><circle cx="178" cy="50" r="7" fill="var(--ind)"/><text x="16" y="102" font-size="13" fill="var(--mute)">≈ 4,8°</text></svg>
+    <h3><span class="vi">Lối đi cho xe lăn</span><span class="en">Wheelchair ramps</span></h3><p><span class="vi">Nhiều quy chuẩn xây dựng yêu cầu độ dốc khoảng 1:12 (≈ 4,8°). Góc nhỏ thì phần lực <span class="f">mg sin θ</span> người đẩy phải thắng cũng nhỏ: lợi về lực, đổi lại phải đi đường dài hơn.</span><span class="en">Many building codes ask for a slope of about 1:12 (≈ 4.8°). A small angle keeps the <span class="f">mg sin θ</span> you push against small: less force, at the cost of a longer path.</span></p></div>
+   <div><svg viewBox="0 0 260 120" aria-hidden="true"><path d="M20 110 L80 80 L30 60 L110 35 L60 18 L140 8" fill="none" stroke="var(--ind)" stroke-width="4" stroke-linejoin="round"/><path d="M0 115 L130 4 L260 115 Z" fill="none" stroke="var(--mute)" stroke-dasharray="4 4"/></svg>
+    <h3><span class="vi">Đường đèo chữ chi</span><span class="en">Switchback roads</span></h3><p><span class="vi">Đi thẳng lên núi thì <span class="f">θ</span> lớn, xe cần lực kéo lớn và dễ trượt khi <span class="f">tan θ</span> vượt <span class="f">μ</span> giữa lốp và mặt đường. Đường chữ chi giảm <span class="f">θ</span>.</span><span class="en">Driving straight up means a large <span class="f">θ</span>: more pulling force, and wheels slip once <span class="f">tan θ</span> exceeds the tyre–road <span class="f">μ</span>. Switchbacks lower <span class="f">θ</span>.</span></p></div>
+   <div><svg viewBox="0 0 260 120" aria-hidden="true"><path d="M20 110 L240 110" stroke="var(--mute)"/><path d="M40 110 L220 50" stroke="var(--ink)" stroke-width="5"/><rect x="150" y="56" width="26" height="18" fill="var(--blk)" stroke="var(--ink)" transform="rotate(-18.4 163 65)"/><path d="M80 110 A40 40 0 0 0 78 98" fill="none" stroke="var(--ind)" stroke-width="2"/><text x="88" y="104" font-size="13" fill="var(--ind)">θ₀</text></svg>
+    <h3><span class="vi">Đo hệ số ma sát</span><span class="en">Measuring friction</span></h3><p><span class="vi">Đặt vật lên tấm ván, nâng dần một đầu. Góc lúc vật vừa trượt là <span class="f">θ₀</span>, và <span class="f">μ = tan θ₀</span>. Không cần cân vật hay dùng lực kế.</span><span class="en">Put an object on a board and raise one end slowly. The angle where it just slips is <span class="f">θ₀</span>, and <span class="f">μ = tan θ₀</span>. No scale or force meter needed.</span></p></div>
+  </div>
+ </div>
+</section>
+<footer class="band" style="padding-block:22px"><div class="wrap"><span class="vi">Mô hình: vật coi như chất điểm, mặt dốc đứng yên, bỏ qua sức cản không khí.</span><span class="en">Model: the block is a point mass, the ramp is fixed, air resistance is ignored.</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id),D=Math.PI/180,g=9.8,LEN=2;
+let lang='vi';try{lang=localStorage.getItem('mpn-lang')||'vi'}catch(e){}
+const t=(vi,en)=>lang==='vi'?vi:en;
+const nf=(x,d=2)=>{if(Math.abs(x)<5e-10)x=0;return x.toLocaleString(lang==='vi'?'vi-VN':'en-US',{maximumFractionDigits:d})};
+const S={th:30,mu:0.3,m:2,step:5,pos:0,run:false,done:false};
+let raf=0,t0=0;
+
+const STEPS=[
+ [t=>t('Trọng lực','Gravity'),()=>t('Trọng lực P = mg luôn hướng thẳng đứng xuống, dù mặt dốc nghiêng thế nào.','Gravity P = mg always points straight down, however the slope is tilted.')],
+ [()=>t('Tách trọng lực','Split gravity'),()=>t('Tách P thành hai phần: P∥ = mg sin θ dọc mặt dốc kéo vật xuống, P⊥ = mg cos θ ép vật vào mặt dốc. Góc giữa P và P⊥ đúng bằng θ.','Split P into two parts: P∥ = mg sin θ along the slope pulls the block down, P⊥ = mg cos θ presses it into the slope. The angle between P and P⊥ equals θ.')],
+ [()=>t('Phản lực','Normal force'),()=>t('Mặt dốc đẩy lại đúng bằng phần bị ép: N = mg cos θ. N và P⊥ triệt tiêu nhau, nên vật không lún vào, cũng không bật ra.','The slope pushes back exactly as hard as it is pressed: N = mg cos θ. N and P⊥ cancel, so the block neither sinks in nor lifts off.')],
+ [()=>t('Ma sát','Friction'),()=>t('Ma sát chống lại sự trượt, dọc mặt dốc và hướng lên. Nó chỉ lớn được tới μN.','Friction resists sliding, along the slope and pointing up it. It can only grow up to μN.')],
+ [()=>t('Kết quả','Result'),()=>{const r=calc();return r.slide?t(`P∥ = ${nf(r.Pp)} N lớn hơn ma sát tối đa ${nf(r.Fmax)} N. Phần dư ${nf(r.net)} N làm vật trượt với a = ${nf(r.a)} m/s².`,`P∥ = ${nf(r.Pp)} N beats the maximum friction ${nf(r.Fmax)} N. The extra ${nf(r.net)} N makes the block slide with a = ${nf(r.a)} m/s².`):t(`P∥ = ${nf(r.Pp)} N không vượt quá ma sát tối đa ${nf(r.Fmax)} N. Ma sát chỉ cần bằng ${nf(r.Pp)} N là giữ được vật: hợp lực bằng 0.`,`P∥ = ${nf(r.Pp)} N does not exceed the maximum friction ${nf(r.Fmax)} N. Friction only needs to be ${nf(r.Pp)} N to hold the block: net force is zero.`)}]];
+
+function calc(){const c=Math.cos(S.th*D),s=Math.sin(S.th*D),P=S.m*g,Pp=P*s,N=P*c,Fmax=S.mu*N,slide=Pp>Fmax+1e-9,F=slide?Fmax:Pp,net=Pp-F,a=net/S.m;return{c,s,P,Pp,N,Fmax,F,slide,net,a,T:slide?Math.sqrt(2*LEN/a):Infinity,v:slide?Math.sqrt(2*a*LEN):0}}
+
+function arrow(x1,y1,x2,y2,col,w,dash){const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy);if(l<3)return'';const u=dx/l,v=dy/l,h=Math.min(12,l*.45),bx=x2-u*h,by=y2-v*h;return`<line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="6 4"':''} stroke-linecap="round"/><path d="M${x2} ${y2}L${bx-v*h*.5} ${by+u*h*.5}L${bx+v*h*.5} ${by-u*h*.5}Z" fill="${col}"/>`}
+function label(x,y,txt,col,anchor){return`<text x="${x}" y="${y}" font-size="15" font-weight="600" fill="${col}" text-anchor="${anchor||'middle'}" font-family="Source Serif 4,Georgia,serif">${txt}</text>`}
+
+function draw(){const sv=$('sc'),W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const r=calc(),{c,s}=r;
+ const b=0.13,K=0.34/r.P,st=S.step;
+ const ctr=p=>{const d=(1-b*0.8)-(1-b*1.6)*p;return[d*c-b/2*s,d*s+b/2*c]};
+ const netL=Math.max(.08,.34*r.net/r.P),off=b*1.05;
+ const tips=C=>{const T=[C],add=(vx,vy)=>T.push([C[0]+vx*K,C[1]+vy*K]);add(0,-r.P);add(-r.Pp*c,-r.Pp*s);add(r.N*s,-r.N*c);add(-r.N*s,r.N*c);add(r.F*c,r.F*s);const B=[C[0]-s*off,C[1]+c*off];T.push(B,[B[0]-netL*c,B[1]-netL*s]);return T};
+ const pts=[[0,0],[c,0],[c,s],...tips(ctr(0)),...tips(ctr(1))];
+ const x0=Math.min(...pts.map(q=>q[0])),x1=Math.max(...pts.map(q=>q[0])),y0=Math.min(...pts.map(q=>q[1])),y1=Math.max(...pts.map(q=>q[1]));
+ const px=W<520?34:46,py=30,sc=Math.min((W-2*px)/(x1-x0),(H-2*py)/(y1-y0));
+ const dx=px+((W-2*px)-(x1-x0)*sc)/2,dy=py+((H-2*py)-(y1-y0)*sc)/2;
+ const X=x=>dx+(x-x0)*sc,Y=y=>dy+(y1-y)*sc;
+ const ax=X(0),ay=Y(0),tx=X(c),ty=Y(s),bs=b*sc,C=ctr(S.pos),ox=X(C[0]),oy=Y(C[1]),k=K*sc;
+ let o=`<line x1="0" y1="${ay}" x2="${W}" y2="${ay}" stroke="var(--mute)" stroke-width="1.5"/>`;
+ for(let i=0;i<W+10;i+=14)o+=`<line x1="${i}" y1="${ay+1}" x2="${i-8}" y2="${ay+9}" stroke="var(--line)"/>`;
+ o+=`<path d="M${ax} ${ay}L${tx} ${ay}L${tx} ${ty}Z" fill="var(--ramp)" stroke="var(--mute)" stroke-width="1.5"/>`;
+ const R=Math.min(46,sc*.22);if(S.th>0)o+=`<path d="M${ax+R} ${ay}A${R} ${R} 0 0 0 ${ax+R*c} ${ay-R*s}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`+label(ax+R+8,ay-7,'θ = '+S.th+'°','var(--ink)','start');
+ o+=`<rect x="${ox-bs/2}" y="${oy-bs/2}" width="${bs}" height="${bs}" rx="4" fill="var(--blk)" stroke="var(--ink)" stroke-width="1.5" transform="rotate(${-S.th} ${ox} ${oy})"/>`;
+ const V=(vx,vy)=>[ox+vx*k,oy-vy*k];
+ const [pX,pY]=V(0,-r.P),[aX,aY]=V(-r.Pp*c,-r.Pp*s),[bX,bY]=V(r.N*s,-r.N*c);
+ if(st>=2){o+=`<path d="M${aX} ${aY}L${pX} ${pY}L${bX} ${bY}" fill="none" stroke="var(--P)" stroke-width="1" stroke-dasharray="2 4"/>`;
+  o+=arrow(ox,oy,aX,aY,'var(--P)',2.2,1)+arrow(ox,oy,bX,bY,'var(--P)',2.2,1);
+  if(r.Pp>r.P*.06)o+=label(aX-8,aY+18,'P∥','var(--P)','end');
+  if(r.N>r.P*.06)o+=label(bX+12,bY+6,'P⊥','var(--P)','start')}
+ if(st>=3&&r.N>1e-6){const [nX,nY]=V(-r.N*s,r.N*c);o+=arrow(ox,oy,nX,nY,'var(--N)',3.4);o+=label(nX-10,nY-6,'N','var(--N)','end')}
+ if(st>=4&&r.F>1e-6){const [fX,fY]=V(r.F*c,r.F*s);o+=arrow(ox,oy,fX,fY,'var(--f)',3.4);o+=label(fX+8,fY-6,'F<tspan font-size="11" dy="3">ms</tspan>','var(--f)','start')}
+ o+=arrow(ox,oy,pX,pY,'var(--P)',3.4)+label(pX+14,pY+4,'P','var(--P)','start');
+ if(st>=5&&r.slide){const bx=X(C[0]-s*off),by=Y(C[1]+c*off),L=netL*sc;o+=arrow(bx,by,bx-L*c,by+L*s,'var(--net)',3)+label(bx-L*c-8,by+L*s-8,'a','var(--net)','end')}
+ sv.innerHTML=o}
+
+function render(){const r=calc();$('oth').textContent=S.th+'°';$('omu').textContent=nf(S.mu);$('om').textContent=S.m+' kg';
+ for(const k of ['th','mu','m'])$(k).value=S[k];
+ $('vd').textContent=r.slide?t('Vật trượt xuống','The block slides down'):t('Vật đứng yên','The block stays at rest');
+ $('vd').style.color=r.slide?'var(--P)':'var(--f)';
+ $('va').textContent=r.slide?t(`tan θ = ${nf(Math.tan(S.th*D))} > μ = ${nf(S.mu)} · a = ${nf(r.a)} m/s²`,`tan θ = ${nf(Math.tan(S.th*D))} > μ = ${nf(S.mu)} · a = ${nf(r.a)} m/s²`):t(`tan θ = ${nf(Math.tan(S.th*D))} ≤ μ = ${nf(S.mu)} · a = 0`,`tan θ = ${nf(Math.tan(S.th*D))} ≤ μ = ${nf(S.mu)} · a = 0`);
+ const mx=r.P;$('tug').innerHTML=[[t('Kéo xuống dốc: P∥ = mg sin θ','Pulling down: P∥ = mg sin θ'),r.Pp,'--P'],[t('Ma sát giữ tối đa: μN = μmg cos θ','Max friction holding: μN = μmg cos θ'),r.Fmax,'--f'],[t('Phản lực: N = mg cos θ','Normal force: N = mg cos θ'),r.N,'--N']].map(([l,v,c])=>`<div><span>${l}</span><span>${nf(v,1)} N</span><i style="width:${Math.min(100,v/mx*100)}%;background:var(${c})"></i></div>`).join('');
+ $('steps').innerHTML=STEPS.map((x,i)=>`<button data-s="${i+1}" aria-pressed="${S.step===i+1}">${i+1}. ${x[0](t)}</button>`).join('');
+ for(const b of $('steps').querySelectorAll('button'))b.onclick=()=>{S.step=+b.dataset.s;render()};
+ const sc=STEPS[S.step-1];$('cap').innerHTML=`<b>${sc[0](t)}</b>${sc[1]()}`;
+ $('go').textContent=S.run?t('Đang trượt…','Sliding…'):t('Thả vật','Release');
+ $('res').textContent=S.done?(r.slide?t(`Đến chân dốc sau t = ${nf(r.T)} s, tốc độ v = ${nf(r.v)} m/s.`,`Reached the bottom after t = ${nf(r.T)} s at v = ${nf(r.v)} m/s.`):t('Vật không nhúc nhích: ma sát nghỉ đã cân bằng P∥.','The block does not move: static friction balances P∥.')):'';
+ draw()}
+
+
+function stop(){cancelAnimationFrame(raf);S.run=false;S.done=false;S.pos=0}
+function setP(k,v){stop();S[k]=+v;render()}
+for(const k of ['th','mu','m'])$(k).addEventListener('input',e=>setP(k,e.target.value));
+$('rs').onclick=()=>{stop();render()};
+$('go').onclick=()=>{const r=calc();stop();if(!r.slide){S.done=true;render();return}S.run=true;t0=performance.now();const T=r.T*1000;
+ const fr=now=>{const tt=Math.min(1,(now-t0)/T);S.pos=tt*tt;if(tt>=1){S.run=false;S.done=true}render();if(S.run)raf=requestAnimationFrame(fr)};raf=requestAnimationFrame(fr)};
+function goto(p){stop();Object.assign(S,p);S.step=5;render();$('lab').scrollIntoView({behavior:'smooth'})}
+for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>goto(JSON.parse(b.dataset.go));
+
+function example(){const m=2,th=30,mu=0.2,s=Math.sin(th*D),c=Math.cos(th*D),N=m*g*c,a=g*(s-mu*c),T=Math.sqrt(2*LEN/a),v=Math.sqrt(2*a*LEN);
+ $('ex').innerHTML=`<h3>${t('Ví dụ giải mẫu','Worked example')}</h3><p>${t(`Vật m = ${m} kg thả nhẹ từ đỉnh dốc dài ${LEN} m, nghiêng ${th}°, μ = ${nf(mu)}. Lấy g = 9,8 m/s². Tìm gia tốc, thời gian và tốc độ ở chân dốc.`,`A ${m} kg block is released from rest at the top of a ${LEN} m ramp inclined at ${th}°, μ = ${nf(mu)}. Take g = 9.8 m/s². Find the acceleration, the time and the speed at the bottom.`)}</p><ol>
+ <li>${t(`Kiểm tra: tan ${th}° = ${nf(Math.tan(th*D),3)} > μ = ${nf(mu)}, vậy vật trượt.`,`Check: tan ${th}° = ${nf(Math.tan(th*D),3)} > μ = ${nf(mu)}, so the block slides.`)}</li>
+ <li>${t(`Phản lực: N = mg cos θ = ${m} · 9,8 · ${nf(c,3)} = ${nf(N)} N.`,`Normal force: N = mg cos θ = ${m} · 9.8 · ${nf(c,3)} = ${nf(N)} N.`)}</li>
+ <li>${t(`Theo phương dọc dốc: mg sin θ − μN = ma ⇒ a = g(sin θ − μ cos θ) = ${nf(a)} m/s².`,`Along the slope: mg sin θ − μN = ma ⇒ a = g(sin θ − μ cos θ) = ${nf(a)} m/s².`)}</li>
+ <li>${t(`Thời gian: L = ½at² ⇒ t = √(2L/a) = ${nf(T)} s.`,`Time: L = ½at² ⇒ t = √(2L/a) = ${nf(T)} s.`)}</li>
+ <li>${t(`Tốc độ: v = at = ${nf(v)} m/s.`,`Speed: v = at = ${nf(v)} m/s.`)}</li></ol>
+ <p class="ans">${t(`Đáp số: a ≈ ${nf(a)} m/s², t ≈ ${nf(T)} s, v ≈ ${nf(v)} m/s.`,`Answer: a ≈ ${nf(a)} m/s², t ≈ ${nf(T)} s, v ≈ ${nf(v)} m/s.`)}</p><button data-go='{"th":${th},"mu":${mu},"m":${m}}'>${t('Kiểm chứng trên thí nghiệm','Check it in the lab')}</button>`;
+ $('ex').querySelector('button').onclick=()=>goto({th,mu,m})}
+
+const Q=[
+ {q:['Hai hộp 1 kg và 5 kg được thả cùng lúc từ đỉnh một dốc không ma sát. Hộp nào xuống tới chân dốc trước?','A 1 kg box and a 5 kg box are released together on a frictionless ramp. Which reaches the bottom first?'],o:[['Hộp 1 kg','The 1 kg box'],['Hộp 5 kg','The 5 kg box'],['Cùng lúc','Both at the same time']],a:2,w:['Gia tốc a = g sin θ không chứa m. Vật nặng bị kéo mạnh hơn nhưng cũng "lười" thay đổi vận tốc hơn đúng bằng chừng ấy.','The acceleration a = g sin θ has no m in it. The heavier box is pulled harder, but it is harder to speed up by exactly the same factor.'],go:{th:30,mu:0,m:5}},
+ {q:['So với trọng lượng mg, phản lực N của mặt dốc lên vật là:','Compared with the weight mg, the normal force N from the slope is:'],o:[['Lớn hơn mg','Greater than mg'],['Bằng mg','Equal to mg'],['Nhỏ hơn mg','Less than mg']],a:2,w:['N chỉ cân bằng phần P⊥ = mg cos θ, mà cos θ < 1 khi θ > 0. Dốc càng nghiêng, N càng nhỏ.','N only balances P⊥ = mg cos θ, and cos θ < 1 whenever θ > 0. The steeper the slope, the smaller N.'],go:{th:50,mu:0.2,m:2}},
+ {q:['Vật 2 kg nằm yên trên dốc 20°, μ = 0,5. Lực ma sát tác dụng lên vật lúc này bằng:','A 2 kg block rests on a 20° slope with μ = 0.5. The friction force on it right now is:'],o:[['μmg cos θ ≈ 9,2 N','μmg cos θ ≈ 9.2 N'],['mg sin θ ≈ 6,7 N','mg sin θ ≈ 6.7 N'],['Bằng 0','Zero']],a:1,w:['Khi vật đứng yên, ma sát nghỉ chỉ lớn vừa đủ để cân bằng P∥ = mg sin θ. Giá trị μN = 9,2 N chỉ là mức tối đa nó có thể đạt.','At rest, static friction is only as large as needed to balance P∥ = mg sin θ. The value μN = 9.2 N is just the most it could give.'],go:{th:20,mu:0.5,m:2}},
+ {q:['Tăng dần góc nghiêng. Vật bắt đầu trượt khi:','Tilt the ramp more and more. The block starts to slide when:'],o:[['sin θ > μ','sin θ > μ'],['tan θ > μ','tan θ > μ'],['cos θ < μ','cos θ < μ']],a:1,w:['Trượt khi mg sin θ > μmg cos θ. Chia hai vế cho mg cos θ được tan θ > μ.','It slides when mg sin θ > μmg cos θ. Divide both sides by mg cos θ to get tan θ > μ.'],go:{th:16,mu:0.3,m:2}},
+ {q:['Gấp đôi khối lượng vật thì góc nghiêng mà vật bắt đầu trượt sẽ:','If the mass of the block is doubled, the angle at which it starts to slide:'],o:[['Tăng lên','Increases'],['Giảm đi','Decreases'],['Không đổi','Stays the same']],a:2,w:['Điều kiện tan θ > μ không chứa m. Vật nặng hơn bị kéo mạnh hơn nhưng cũng được ma sát giữ mạnh hơn theo cùng tỉ lệ.','The condition tan θ > μ has no m in it. A heavier block is pulled harder but also held harder, in the same proportion.'],go:{th:17,mu:0.3,m:8}},
+ {q:['Vật đang nằm yên trên dốc. Tổng hợp lực của N và lực ma sát hướng như thế nào?','A block rests on a slope. Which way does the combined force of N and friction point?'],o:[['Vuông góc mặt dốc','Perpendicular to the slope'],['Thẳng đứng hướng lên','Straight up'],['Dọc mặt dốc hướng lên','Up along the slope']],a:1,w:['Vật đứng yên nên hợp lực bằng 0: N + Fms phải cân bằng đúng trọng lực P, tức hướng thẳng đứng lên và có độ lớn mg.','The block is at rest, so the net force is zero: N + Fms must exactly cancel gravity, so it points straight up with size mg.'],go:{th:20,mu:0.5,m:2}},
+ {q:['Không ma sát. Khi góc nghiêng θ = 90° thì gia tốc của vật là:','No friction. When the angle is θ = 90°, the acceleration is:'],o:[['0','0'],['g','g'],['g/2','g/2']],a:1,w:['a = g sin 90° = g. Mặt dốc khi đó là bức tường thẳng đứng, N = 0, vật rơi tự do.','a = g sin 90° = g. The slope becomes a vertical wall, N = 0, and the block is in free fall.'],go:{th:70,mu:0,m:2}},
+ {q:['Hai dốc không ma sát cùng độ cao h, một dốc thoải và một dốc đứng. Tốc độ của vật khi tới chân dốc:','Two frictionless ramps have the same height h, one gentle and one steep. The speed at the bottom is:'],o:[['Lớn hơn ở dốc đứng','Greater on the steep ramp'],['Bằng nhau','The same'],['Lớn hơn ở dốc thoải','Greater on the gentle ramp']],a:1,w:['Dốc thoải có gia tốc nhỏ hơn nhưng quãng đường dài hơn. Kết quả v² = 2aL = 2g sin θ · h/sin θ = 2gh, chỉ phụ thuộc độ cao. Thời gian thì khác nhau.','The gentle ramp has a smaller acceleration but a longer path. In the end v² = 2aL = 2g sin θ · h/sin θ = 2gh, depending only on height. The times differ.'],go:{th:15,mu:0,m:2}},
+ {q:['Ném vật lên một dốc có ma sát, vật lên rồi trượt xuống. Độ lớn gia tốc khi đi lên so với khi đi xuống:','A block is pushed up a rough slope, stops, then slides back. The size of its acceleration going up, compared with coming down, is:'],o:[['Lớn hơn','Greater'],['Bằng','Equal'],['Nhỏ hơn','Smaller']],a:0,w:['Khi đi lên, ma sát hướng xuống cùng chiều với P∥: a = g(sin θ + μ cos θ). Khi đi xuống, ma sát đổi chiều: a = g(sin θ − μ cos θ).','Going up, friction points down the slope along with P∥: a = g(sin θ + μ cos θ). Coming down, friction flips: a = g(sin θ − μ cos θ).'],go:null},
+ {q:['Kéo một thùng hàng lên xe tải theo tấm ván nghiêng thay vì nhấc thẳng lên (bỏ qua ma sát). Điều nào đúng?','You push a crate up a ramp into a truck instead of lifting it straight up (no friction). Which is true?'],o:[['Lợi về lực và lợi về công','You save force and work'],['Lợi về lực, thiệt về đường đi, công như nhau','You save force, lose distance, same work'],['Không lợi gì','No advantage at all']],a:1,w:['Chỉ cần lực mg sin θ < mg, nhưng phải đẩy qua quãng đường L = h/sin θ. Công F·L = mgh, đúng bằng công nâng thẳng.','You only need mg sin θ < mg, but over a distance L = h/sin θ. The work F·L = mgh, the same as lifting straight up.'],go:null}];
+const ans={};
+function quiz(){let right=0,done=0;for(const k in ans){done++;if(ans[k]===Q[k].a)right++}$('sc2').textContent=`${right}/${done}`;
+ const L=lang==='vi'?0:1;
+ $('qs').innerHTML=Q.map((x,i)=>{const sel=ans[i];return`<div class="q"><span class="n">${t('Câu','Question')} ${i+1}</span><h3>${x.q[L]}</h3><div class="op">${x.o.map((o,j)=>`<button data-q="${i}" data-o="${j}" class="${sel===undefined?'':j===x.a?'right':j===sel?'wrong':''}" ${sel===undefined?'':'aria-disabled="true"'}>${String.fromCharCode(65+j)}. ${o[L]}</button>`).join('')}</div>${sel===undefined?'':`<div class="why"><span class="t" style="color:var(${sel===x.a?'--ok':'--bad'})">${sel===x.a?t('Đúng. ','Correct. '):t('Chưa đúng. ','Not quite. ')}</span>${x.w[L]}</div>${x.go?`<button class="tst" data-t="${i}">${t('Kiểm chứng trên thí nghiệm','Check it in the lab')}</button>`:''}`}</div>`}).join('');
+ for(const b of $('qs').querySelectorAll('[data-o]'))b.onclick=()=>{const i=+b.dataset.q;if(ans[i]!==undefined)return;ans[i]=+b.dataset.o;quiz()};
+ for(const b of $('qs').querySelectorAll('[data-t]'))b.onclick=()=>goto(Q[+b.dataset.t].go)}
+$('qr').onclick=()=>{for(const k in ans)delete ans[k];quiz()};
+
+function setLang(l){lang=l;try{localStorage.setItem('mpn-lang',l)}catch(e){}document.body.className='L-'+l;document.documentElement.lang=l;$('lvi').setAttribute('aria-pressed',l==='vi');$('len').setAttribute('aria-pressed',l==='en');document.title=l==='vi'?'Mặt phẳng nghiêng':'Inclined plane';render();example();quiz()}
+$('lvi').onclick=()=>setLang('vi');$('len').onclick=()=>setLang('en');
+setLang(lang==='en'?'en':'vi');
+const ro=new ResizeObserver(()=>draw());ro.observe($('sc'));
+}
+</script>
+</body>
+</html>
